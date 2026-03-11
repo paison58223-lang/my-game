@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Battle Game</title>
+    <style>
+        /* 見た目を少し整えるスタイル */
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        .status-box { background: #f4f4f4; padding: 10px; border-radius: 8px; }
+        button { padding: 15px 30px; font-size: 18px; margin-top: 20px; width: 100%; }
+    </style>
+</head>
+<body>
+    <h3>プレイヤー情報 (Lv: <span id="lv">1</span>)</h3>
+    <div class="status-box">
+        <p>力: <span id="str">25</span> | 敏捷: <span id="dex">15</span> | 健康: <span id="vit">20</span></p>
+        <p>知識: <span id="int">5</span> | 知恵: <span id="wis">10</span> | カリスマ: <span id="cha">15</span> | 運: <span id="luck">1</span></p>
+        <hr>
+        <p><strong>最大HP: <span id="max-hp">0</span></strong></p>
+        <p><strong>最大CP: <span id="max-cp">0</span></strong></p>
+    </div>
+
+    <h3>敵</h3>
+    <p>敵の残りHP: <span id="enemy-hp">100</span></p>
+    
+    <button id="attack-btn">攻撃する！</button>
+
+    <script>
+        // 設定値
+        const lv = 1;
+        const stats = { str: 25, dex: 15, vit: 20, int: 5, wis: 10, cha: 15, luck: 1 };
+        
+        // 計算
+        const maxHp = stats.vit + lv + 50;
+        const maxCp = stats.cha + lv + 15;
+        let enemyHp = 100;
+        const atk = stats.str;
+
+        // 画面反映
+        document.getElementById('lv').innerText = lv;
+        document.getElementById('str').innerText = stats.str;
+        document.getElementById('dex').innerText = stats.dex;
+        document.getElementById('vit').innerText = stats.vit;
+        document.getElementById('int').innerText = stats.int;
+        document.getElementById('wis').innerText = stats.wis;
+        document.getElementById('cha').innerText = stats.cha;
+        document.getElementById('luck').innerText = stats.luck;
+        document.getElementById('max-hp').innerText = maxHp;
+        document.getElementById('max-cp').innerText = maxCp;
+        document.getElementById('enemy-hp').innerText = enemyHp;
+
+        // 戦闘ロジック
+        document.getElementById('attack-btn').addEventListener('click', function() {
+            enemyHp -= atk;
+            if (enemyHp < 0) enemyHp = 0;
+            document.getElementById('enemy-hp').innerText = enemyHp;
+            if (enemyHp === 0) alert('倒した！');
+        });
+    </script>
+</body>
+</html>
